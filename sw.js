@@ -1,4 +1,4 @@
-const CACHE_NAME = "school-pwa-v1";
+const CACHE_NAME = "aurelia-school-pwa-v2";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
