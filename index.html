@@ -3,258 +3,286 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Apex Scholars — School & Notes PWA</title>
+  <title>Aurelia Royal Academy — Luxury School PWA</title>
   <link rel="manifest" href="./manifest.json" />
-  <meta name="theme-color" content="#2563eb" />
+  <meta name="theme-color" content="#d4af37" />
   <style>
     :root {
-      --bg: #0f172a;
-      --panel: #1e293b;
-      --panel-2: #0b1220;
+      --bg: #080a0f;
+      --card: #111622;
+      --card-2: #171e2f;
+      --gold: #d4af37;
+      --gold-light: #f5d77f;
+      --gold-bg: rgba(212, 175, 55, 0.14);
+      --gold-border: rgba(212, 175, 55, 0.38);
       --text: #f8fafc;
-      --muted: #94a3b8;
-      --primary: #3b82f6;
-      --primary-hover: #2563eb;
-      --success: #22c55e;
-      --warning: #f59e0b;
-      --danger: #ef4444;
-      --border: #334155;
+      --muted: #9aa5b8;
+      --border: #253046;
+      --ok: #22c55e;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 48px; }
-    header {
-      background: var(--panel-2);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 18px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      justify-content: space-between;
-      position: sticky;
-      top: 0;
-      z-index: 20;
-    }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand h1 { font-size: 1.1rem; font-weight: 700; }
-    .pill { font-size: 0.75rem; padding: 3px 8px; border-radius: 999px; background: rgba(59,130,246,0.18); color: #93c5fd; border: 1px solid rgba(59,130,246,0.35); }
-    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    button, input, select {
-      background: var(--panel);
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
+    body {
+      background: radial-gradient(circle at top right, rgba(212, 175, 55, 0.12), transparent 42%), var(--bg);
       color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 0.88rem;
+      min-height: 100vh;
+      padding-bottom: 56px;
     }
-    button { cursor: pointer; font-weight: 600; transition: 0.15s ease; }
-    button:hover { border-color: var(--primary); }
-    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .btn-success { background: var(--success); border-color: var(--success); color: #052e16; }
-    .btn-danger { background: var(--danger); border-color: var(--danger); color: #fff; }
-    .container { max-width: 1120px; margin: 18px auto; padding: 0 16px; }
-    .banner {
-      background: linear-gradient(90deg, rgba(37,99,235,0.22), rgba(34,197,94,0.14));
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 16px;
-      margin-bottom: 16px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
+    header {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(8, 10, 15, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--gold-border);
+      padding: 14px 20px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
     }
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 12px;
-      margin-bottom: 18px;
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .emblem {
+      width: 40px; height: 40px; border-radius: 11px;
+      background: linear-gradient(135deg, var(--gold-light), #b5891d);
+      color: #080a0f; font-weight: 900; display: grid; place-items: center; font-size: 1.05rem;
     }
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
+    .brand h1 { font-size: 1.12rem; letter-spacing: 0.4px; }
+    .pill {
+      display: inline-block; font-size: 0.74rem; padding: 3px 10px; border-radius: 999px;
+      background: var(--gold-bg); color: var(--gold-light); border: 1px solid var(--gold-border);
     }
-    .stat-label { color: var(--muted); font-size: 0.8rem; }
-    .stat-value { font-size: 1.5rem; font-weight: 800; margin-top: 4px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    input, select, button {
+      background: var(--card-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 9px; padding: 9px 12px; font-size: 0.88rem;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--gold); }
+    button { cursor: pointer; font-weight: 600; transition: 0.16s ease; }
+    button:hover { border-color: var(--gold); transform: translateY(-1px); }
+    .btn-gold { background: linear-gradient(135deg, var(--gold-light), #c29524); color: #080a0f; border: none; font-weight: 700; }
+    .btn-outline { background: transparent; border-color: var(--gold-border); color: var(--gold-light); }
+    .btn-ok { background: var(--ok); color: #052e16; border: none; }
+    .wrap { max-width: 1180px; margin: 18px auto; padding: 0 16px; }
+    .hero {
+      display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px;
+      background: linear-gradient(135deg, rgba(212,175,55,0.14), rgba(17,22,34,0.96));
+      border: 1px solid var(--gold-border); border-radius: 16px; padding: 20px; margin-bottom: 18px;
+    }
+    .hero-media { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .hero-media img {
+      width: 100%; height: 210px; object-fit: cover; border-radius: 12px;
+      border: 1px solid var(--gold-border);
+    }
+    .hero h2 { font-size: 1.45rem; margin: 10px 0 8px; }
+    .muted { color: var(--muted); font-size: 0.86rem; line-height: 1.45; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+    .kpi-k { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .kpi-v { font-size: 1.45rem; font-weight: 800; color: var(--gold-light); margin-top: 4px; }
     .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-    .tab-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .tab.active { background: linear-gradient(135deg, var(--gold-light), #c29524); color: #080a0f; border-color: transparent; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
-    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin-bottom: 10px; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-top: 12px; margin-bottom: 12px; }
+    .box { background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .box-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .price { font-weight: 800; color: var(--gold-light); font-size: 1rem; }
     table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.88rem; }
     th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
-    th { color: var(--muted); font-weight: 600; }
-    .badge-ok { color: #86efac; background: rgba(34,197,94,0.15); padding: 2px 8px; border-radius: 6px; font-size: 0.75rem; }
-    .badge-warn { color: #fde68a; background: rgba(245,158,11,0.15); padding: 2px 8px; border-radius: 6px; font-size: 0.75rem; }
-    .badge-paid { color: #93c5fd; background: rgba(59,130,246,0.18); padding: 2px 8px; border-radius: 6px; font-size: 0.75rem; }
-    .note-card { border: 1px solid var(--border); background: var(--panel-2); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
-    .note-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; color: var(--muted); }
-    .price { font-size: 1.05rem; font-weight: 800; color: #fde047; }
+    th { color: var(--muted); font-size: 0.8rem; }
+    .map-frame { width: 100%; height: 320px; border: 1px solid var(--gold-border); border-radius: 12px; margin-top: 10px; }
     .hidden { display: none !important; }
-    .muted { color: var(--muted); font-size: 0.85rem; }
+    @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
   <header>
     <div class="brand">
-      <h1>Apex Scholars PWA</h1>
-      <span id="dbStatus" class="pill">Local Mode (Add Firebase Keys)</span>
+      <div class="emblem">AR</div>
+      <div>
+        <h1>Aurelia Royal Academy</h1>
+        <span id="authStatus" class="pill">Signed out — Guest</span>
+      </div>
     </div>
     <div class="controls">
-      <select id="roleSelect" onchange="handleRoleChange()">
-        <option value="student">Student View</option>
-        <option value="admin">Admin & Teacher View</option>
-      </select>
-      <button id="installBtn" class="btn-primary hidden" onclick="installPWA()">Install App</button>
+      <select id="studentPicker" onchange="renderApp()"></select>
+      <button class="btn-gold" onclick="signInFlow()">Sign In</button>
+      <button id="installBtn" class="btn-outline hidden" onclick="installPWA()">Install App</button>
     </div>
   </header>
 
-  <div class="container">
-    <div class="banner">
+  <div class="wrap">
+    <section class="hero">
       <div>
-        <strong>School Portal & Teacher Notes Store</strong>
-        <div class="muted">Track attendance, exam scores, notices, and buy/sell teacher study notes.</div>
+        <span class="pill">LUXURY CAMPUS EDITION • FULL-YEAR PORTAL</span>
+        <h2>Student & Teacher Sign-In, Annual Trips, Programs & Payments</h2>
+        <p class="muted">
+          Sign in as a Student or Teacher/Admin, manage whole-year holidays, programs, and educational trips,
+          join activities & pay fees, sell/unlock teacher notes, view the campus map, and send instant WhatsApp alerts.
+        </p>
+        <div class="controls" style="margin-top: 14px;">
+          <button class="btn-gold" onclick="signInAs('student')">Student Sign In</button>
+          <button class="btn-outline" onclick="signInAs('teacher')">Teacher / Admin Sign In</button>
+          <button class="btn-outline" onclick="openTab('calendar')">Holidays, Programs & Trips</button>
+        </div>
       </div>
-      <div class="controls">
-        <label class="muted">Student:</label>
-        <select id="activeStudentSelect" onchange="renderAll()"></select>
+      <div class="hero-media">
+        <img
+          src="https://www.morphogenesis.org/wp-content/uploads/2026/03/Modern-School-Vasant-Vihar.webp"
+          alt="Modern brick and concrete school building with open balconies and green lawn"
+        />
+        <img
+          src="https://meerutpublicschool.edu.in/shastri_nagar/images/out-door-01.jpg"
+          alt="Students participating in an outdoor field trip and group activity"
+        />
       </div>
-    </div>
+    </section>
 
-    <div class="stats-grid">
+    <section class="kpis">
       <div class="card">
-        <div class="stat-label">Selected Student Attendance</div>
-        <div id="statAttendance" class="stat-value">0%</div>
+        <div class="kpi-k">Attendance</div>
+        <div id="kpiAtt" class="kpi-v">0%</div>
       </div>
       <div class="card">
-        <div class="stat-label">Average Exam Score</div>
-        <div id="statScore" class="stat-value">0%</div>
+        <div class="kpi-k">Exam Performance</div>
+        <div id="kpiPerf" class="kpi-v">0%</div>
       </div>
       <div class="card">
-        <div class="stat-label">Notes Unlocked</div>
-        <div id="statNotesBought" class="stat-value">0</div>
+        <div class="kpi-k">Programs & Trips Joined</div>
+        <div id="kpiJoined" class="kpi-v">0</div>
       </div>
       <div class="card">
-        <div class="stat-label">Teacher Notes Revenue</div>
-        <div id="statRevenue" class="stat-value">₹0</div>
+        <div class="kpi-k">Payments Received</div>
+        <div id="kpiPaid" class="kpi-v">₹0</div>
       </div>
-    </div>
+    </section>
 
     <div class="tabs">
-      <button class="tab-btn active" data-tab="attendance" onclick="switchTab('attendance')">Attendance</button>
-      <button class="tab-btn" data-tab="performance" onclick="switchTab('performance')">Performance</button>
-      <button class="tab-btn" data-tab="notes" onclick="switchTab('notes')">Notes Marketplace</button>
-      <button class="tab-btn" data-tab="notices" onclick="switchTab('notices')">Notices</button>
+      <button class="tab active" data-tab="calendar" onclick="openTab('calendar')">Holidays, Programs & Trips</button>
+      <button class="tab" data-tab="academics" onclick="openTab('academics')">Attendance & Performance</button>
+      <button class="tab" data-tab="notes" onclick="openTab('notes')">Teacher Notes Store</button>
+      <button class="tab" data-tab="map" onclick="openTab('map')">School Map Location</button>
+      <button class="tab" data-tab="whatsapp" onclick="openTab('whatsapp')">WhatsApp Messages</button>
     </div>
 
-    <!-- ATTENDANCE TAB -->
-    <section id="tab-attendance" class="card">
-      <h2>Daily Attendance & Records</h2>
-      <p class="muted">Mark daily attendance as Admin/Teacher and view individual history as a Student.</p>
+    <!-- TAB 1: FULL-YEAR HOLIDAYS, PROGRAMS & TRIPS -->
+    <section id="tab-calendar" class="card">
+      <h2>Whole-Year Calendar: Holidays, Programs & Trips</h2>
+      <p class="muted">Teachers publish holidays, programs, and trips; students take part and pay participation fees.</p>
 
-      <div id="adminAttendanceBox" class="hidden" style="margin-top: 14px;">
-        <div class="form-row">
+      <div id="teacherEventPanel" class="hidden">
+        <div class="form-grid">
+          <input type="text" id="evTitle" placeholder="Event Title (e.g., Hill Station Study Trip)" />
+          <select id="evType">
+            <option value="Trip">Trip</option>
+            <option value="Program">Program</option>
+            <option value="Holiday">Holiday</option>
+            <option value="Activity">More Program / Activity</option>
+          </select>
+          <input type="date" id="evDate" />
+          <input type="number" id="evFee" placeholder="Fee in ₹ (0 if free)" min="0" />
+          <input type="text" id="evDesc" placeholder="Details (schedule, venue, notes)" />
+          <button class="btn-gold" onclick="addEventItem()">+ Upload to Calendar</button>
+        </div>
+      </div>
+
+      <div id="eventsList" class="grid-2" style="margin-top: 12px;"></div>
+    </section>
+
+    <!-- TAB 2: ATTENDANCE & PERFORMANCE -->
+    <section id="tab-academics" class="card hidden">
+      <h2>Attendance & Student Performance</h2>
+      <div id="teacherAcademicPanel" class="hidden">
+        <div class="form-grid">
+          <select id="attStudent"></select>
           <input type="date" id="attDate" />
-          <select id="attStudentSelect"></select>
           <select id="attStatus">
             <option value="Present">Present</option>
             <option value="Absent">Absent</option>
           </select>
-          <button class="btn-primary" onclick="addAttendance()">Save Attendance</button>
+          <button class="btn-gold" onclick="recordAttendance()">Save Attendance</button>
         </div>
-        <div class="form-row" style="margin-top: 8px;">
-          <input type="text" id="newStudentName" placeholder="Add new student name (e.g., Aarav Sharma)" />
-          <input type="text" id="newStudentClass" placeholder="Class (e.g., Class 10-A)" />
-          <button class="btn-success" onclick="addStudent()">+ Add Student</button>
-        </div>
-      </div>
-
-      <table>
-        <thead>
-          <tr>
-            <th>Date</th>
-            <th>Student</th>
-            <th>Class</th>
-            <th>Status</th>
-          </tr>
-        </thead>
-        <tbody id="attendanceTableBody"></tbody>
-      </table>
-    </section>
-
-    <!-- PERFORMANCE TAB -->
-    <section id="tab-performance" class="card hidden">
-      <h2>Student Performance & Exam Scores</h2>
-      <p class="muted">Track test marks, percentages, and teacher feedback.</p>
-
-      <div id="adminPerformanceBox" class="hidden" style="margin-top: 14px;">
-        <div class="form-row">
-          <select id="perfStudentSelect"></select>
-          <input type="text" id="perfSubject" placeholder="Subject (e.g., Mathematics)" />
-          <input type="number" id="perfMarks" placeholder="Marks (e.g., 88)" min="0" max="100" />
-          <input type="text" id="perfRemark" placeholder="Remark (e.g., Strong algebra)" />
-          <button class="btn-primary" onclick="addPerformance()">Add Score</button>
+        <div class="form-grid">
+          <select id="perfStudent"></select>
+          <input type="text" id="perfSubject" placeholder="Subject / Test Name" />
+          <input type="number" id="perfMarks" placeholder="Score (0-100)" min="0" max="100" />
+          <button class="btn-outline" onclick="recordPerformance()">Save Score</button>
         </div>
       </div>
 
-      <table>
-        <thead>
-          <tr>
-            <th>Student</th>
-            <th>Subject</th>
-            <th>Score</th>
-            <th>Grade</th>
-            <th>Remark</th>
-          </tr>
-        </thead>
-        <tbody id="performanceTableBody"></tbody>
-      </table>
+      <div class="grid-2" style="margin-top: 12px;">
+        <div>
+          <h3>Attendance Records</h3>
+          <table>
+            <thead><tr><th>Date</th><th>Student</th><th>Status</th></tr></thead>
+            <tbody id="attTable"></tbody>
+          </table>
+        </div>
+        <div>
+          <h3>Performance Records</h3>
+          <table>
+            <thead><tr><th>Student</th><th>Subject</th><th>Score</th></tr></thead>
+            <tbody id="perfTable"></tbody>
+          </table>
+        </div>
+      </div>
     </section>
 
-    <!-- NOTES MARKETPLACE TAB -->
+    <!-- TAB 3: TEACHER NOTES STORE -->
     <section id="tab-notes" class="card hidden">
       <h2>Teacher Notes Marketplace</h2>
-      <p class="muted">Teachers list study notes with a price in ₹ and drive/PDF link. Students purchase/unlock to access.</p>
+      <p class="muted">Teachers list study notes with price in ₹; students pay and unlock access.</p>
 
-      <div id="adminNotesBox" class="hidden" style="margin-top: 14px; margin-bottom: 16px;">
-        <div class="form-row">
-          <input type="text" id="noteTitle" placeholder="Notes Title (e.g., Class 12 Physics Chapter 1-4)" />
-          <input type="text" id="noteTeacher" placeholder="Teacher Name (e.g., Mr. Verma)" />
-          <input type="number" id="notePrice" placeholder="Price in ₹ (0 for Free)" min="0" />
-        </div>
-        <div class="form-row">
-          <input type="text" id="noteUpi" placeholder="Teacher UPI ID (e.g., teacher@upi)" />
-          <input type="url" id="noteLink" placeholder="Notes Link (https://drive.google.com/...)" />
-          <button class="btn-success" onclick="publishNote()">Publish Notes</button>
+      <div id="teacherNotesPanel" class="hidden">
+        <div class="form-grid">
+          <input type="text" id="noteTitle" placeholder="Notes Title" />
+          <input type="text" id="noteTeacher" placeholder="Teacher Name" />
+          <input type="number" id="notePrice" placeholder="Price in ₹ (0 = Free)" min="0" />
+          <input type="url" id="noteLink" placeholder="Notes Link (https://...)" />
+          <button class="btn-gold" onclick="publishNoteItem()">Publish Notes</button>
         </div>
       </div>
 
-      <div id="notesGrid" class="grid-2" style="margin-top: 12px;"></div>
+      <div id="notesList" class="grid-2" style="margin-top: 12px;"></div>
     </section>
 
-    <!-- NOTICES TAB -->
-    <section id="tab-notices" class="card hidden">
-      <h2>School Notices & Circulars</h2>
-      <div id="adminNoticesBox" class="hidden" style="margin-top: 14px; margin-bottom: 14px;">
-        <div class="form-row">
-          <input type="text" id="noticeTitle" placeholder="Notice Title" />
-          <input type="text" id="noticeBody" placeholder="Announcement details..." />
-          <button class="btn-primary" onclick="postNotice()">Post Notice</button>
-        </div>
+    <!-- TAB 4: SCHOOL MAP LOCATION -->
+    <section id="tab-map" class="card hidden">
+      <h2>School Map Location</h2>
+      <p class="muted">View the campus location below or open directly in Google Maps.</p>
+      <div class="form-grid" style="align-items: center;">
+        <input type="text" id="mapQueryInput" value="Meerut, Uttar Pradesh, India" onchange="applyMap()" />
+        <button class="btn-gold" onclick="applyMap()">Update Location</button>
+        <a id="mapsLink" href="https://www.google.com/maps/search/?api=1&query=Meerut%2C%20Uttar%20Pradesh%2C%20India" target="_blank" rel="noopener">
+          <button class="btn-outline" style="width: 100%;">Open Google Maps</button>
+        </a>
       </div>
-      <div id="noticesList" class="grid-2"></div>
+      <iframe
+        id="mapIframe"
+        class="map-frame"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=Meerut%2C%20Uttar%20Pradesh%2C%20India&output=embed">
+      </iframe>
+    </section>
+
+    <!-- TAB 5: WHATSAPP ALERTS -->
+    <section id="tab-whatsapp" class="card hidden">
+      <h2>WhatsApp Alerts (Sign-In, Program/Trip Join & Payments)</h2>
+      <p class="muted">
+        Whenever a student signs in, joins a program/trip, or pays money, an alert is logged here and formatted for WhatsApp.
+      </p>
+      <div class="form-grid" style="align-items: center;">
+        <input type="tel" id="waPhoneInput" placeholder="Recipient WhatsApp (e.g., 919876543210)" />
+        <button class="btn-gold" onclick="saveWaPhone()">Save WhatsApp Number</button>
+        <button class="btn-ok" onclick="openLatestWa()">Send Latest on WhatsApp</button>
+      </div>
+      <div id="waLogList" class="grid-2" style="margin-top: 12px;"></div>
     </section>
   </div>
 
-  <!-- Firebase SDK (compat for easy single-file setup) -->
+  <!-- Firebase SDK -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
   <script>
-    // 1. Replace with your own Firebase project configuration
+    const TEACHER_PIN = "1234";
+    const WHATSAPP_WEBHOOK_URL = "";
+
     const firebaseConfig = {
       apiKey: "YOUR_API_KEY",
       authDomain: "YOUR_PROJECT.firebaseapp.com",
@@ -265,261 +293,281 @@
     };
 
     let db = null;
-    let useCloud = false;
-
     if (firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith("YOUR_")) {
       try {
         firebase.initializeApp(firebaseConfig);
         db = firebase.firestore();
-        useCloud = true;
-        document.getElementById("dbStatus").textContent = "Firebase Connected";
-      } catch (e) {
-        console.warn("Firebase init error, using local storage:", e);
+      } catch (err) {
+        console.warn("Firebase fallback:", err);
       }
     }
 
-    const STORAGE_KEY = "apex_scholars_pwa_data_v1";
-    const ADMIN_PIN = "1234";
-
-    const defaultState = {
+    const STORAGE_KEY = "aurelia_royal_academy_v3";
+    const seedState = {
+      session: { signedIn: false, role: "guest", label: "Guest" },
+      waPhone: "",
+      mapQuery: "Meerut, Uttar Pradesh, India",
       students: [
-        { id: "s1", name: "Rohan Verma", className: "Class 10-A" },
-        { id: "s2", name: "Ananya Gupta", className: "Class 10-A" }
+        { id: "st1", name: "Rohan Verma (Class 10-A)" },
+        { id: "st2", name: "Ananya Gupta (Class 10-A)" }
       ],
+      events: [
+        { id: "e1", title: "Winter Vacation & New Year Holiday", type: "Holiday", date: "2027-01-01", fee: 0, desc: "Annual winter holiday break." },
+        { id: "e2", title: "Annual Science & Cultural Program", type: "Program", date: "2027-02-18", fee: 200, desc: "Stage performances, science models, and awards." },
+        { id: "e3", title: "Educational Field Trip & Nature Camp", type: "Trip", date: "2027-03-12", fee: 950, desc: "Full-day guided trip with teachers and transport." }
+      ],
+      joinedByStudent: {},
       attendance: [
-        { id: "a1", date: "2026-12-15", studentId: "s1", status: "Present" },
-        { id: "a2", date: "2026-12-15", studentId: "s2", status: "Present" },
-        { id: "a3", date: "2026-12-14", studentId: "s1", status: "Absent" },
-        { id: "a4", date: "2026-12-14", studentId: "s2", status: "Present" }
+        { id: "a1", studentId: "st1", date: "2026-12-16", status: "Present" },
+        { id: "a2", studentId: "st2", date: "2026-12-16", status: "Present" }
       ],
       performance: [
-        { id: "p1", studentId: "s1", subject: "Mathematics", marks: 86, remark: "Good problem solving" },
-        { id: "p2", studentId: "s1", subject: "Science", marks: 79, remark: "Revise numericals" },
-        { id: "p3", studentId: "s2", subject: "Mathematics", marks: 94, remark: "Top score in batch" }
+        { id: "p1", studentId: "st1", subject: "Mathematics", marks: 86 },
+        { id: "p2", studentId: "st2", subject: "Science", marks: 92 }
       ],
       notes: [
-        {
-          id: "n1",
-          title: "Complete Formula Sheet & Sample Papers",
-          teacher: "Mr. S. K. Sharma",
-          price: 99,
-          upi: "sksharma@upi",
-          url: "https://example.com/sample-notes.pdf",
-          sales: 4
-        },
-        {
-          id: "n2",
-          title: "Revision Mindmaps (Free Summary)",
-          teacher: "Ms. Neha Singh",
-          price: 0,
-          upi: "",
-          url: "https://example.com/free-mindmaps.pdf",
-          sales: 12
-        }
+        { id: "n1", title: "Complete Formula Sheet & Sample Papers", teacher: "Mr. S. K. Sharma", price: 99, url: "https://example.com/notes.pdf" },
+        { id: "n2", title: "Revision Mindmaps (Free Summary)", teacher: "Ms. Neha Singh", price: 0, url: "https://example.com/free-notes.pdf" }
       ],
-      purchasedNoteIds: ["n2"],
-      notices: [
-        { id: "nt1", title: "Half-Yearly Schedule", body: "Exams begin next Monday. Carry school ID card." }
-      ]
+      unlockedByStudent: {},
+      payments: [],
+      waAlerts: []
     };
 
-    let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || structuredClone(defaultState);
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || structuredClone(seedState);
+    document.getElementById("evDate").valueAsDate = new Date();
     document.getElementById("attDate").valueAsDate = new Date();
+    document.getElementById("waPhoneInput").value = state.waPhone || "";
+    document.getElementById("mapQueryInput").value = state.mapQuery || "Meerut, Uttar Pradesh, India";
 
-    function saveLocal() {
+    function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (db) {
+        db.collection("aurelia_royal").doc("state").set(state, { merge: true }).catch(() => {});
+      }
     }
 
-    async function syncCollection(colName, items) {
-      saveLocal();
-      if (!useCloud || !db) return;
-      const batch = db.batch();
-      items.forEach((item) => {
-        const ref = db.collection(colName).doc(item.id);
-        batch.set(ref, item, { merge: true });
-      });
-      await batch.commit();
-    }
+    async function notifyWhatsApp(category, detail) {
+      const time = new Date().toLocaleString();
+      const text = `[Aurelia Royal Academy] ${category}: ${detail} (${time})`;
+      const digits = (state.waPhone || "").replace(/\D/g, "");
+      const waUrl = digits
+        ? `https://wa.me/${digits}?text=${encodeURIComponent(text)}`
+        : `https://wa.me/?text=${encodeURIComponent(text)}`;
 
-    function handleRoleChange() {
-      const role = document.getElementById("roleSelect").value;
-      if (role === "admin") {
-        const pin = prompt("Enter Admin/Teacher PIN (default: 1234):");
-        if (pin !== ADMIN_PIN) {
-          alert("Incorrect PIN. Switching back to Student View.");
-          document.getElementById("roleSelect").value = "student";
-          return;
+      state.waAlerts.unshift({ id: "w_" + Date.now(), text, time, waUrl });
+      saveState();
+
+      if (WHATSAPP_WEBHOOK_URL) {
+        try {
+          await fetch(WHATSAPP_WEBHOOK_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ phone: digits, category, text, time })
+          });
+        } catch (err) {
+          console.warn("Webhook error:", err);
         }
       }
-      renderAll();
     }
 
-    function switchTab(tabName) {
-      document.querySelectorAll(".tab-btn").forEach((b) => {
-        b.classList.toggle("active", b.dataset.tab === tabName);
+    function signInFlow() {
+      const roleInput = prompt("Type 'teacher' to sign in as Teacher/Admin, or 'student' to sign in as Student:");
+      if (!roleInput) return;
+      signInAs(roleInput.toLowerCase().trim() === "teacher" ? "teacher" : "student");
+    }
+
+    function signInAs(role) {
+      const studentLabel = document.getElementById("studentPicker").selectedOptions[0]?.text || "Student";
+      if (role === "teacher") {
+        const pin = prompt("Enter Teacher / Admin PIN (default: 1234):");
+        if (pin !== TEACHER_PIN) return alert("Incorrect PIN.");
+        state.session = { signedIn: true, role: "teacher", label: "Teacher / Admin" };
+        notifyWhatsApp("TEACHER SIGN-IN", "Teacher/Admin signed into the school PWA");
+      } else {
+        state.session = { signedIn: true, role: "student", label: studentLabel };
+        notifyWhatsApp("STUDENT SIGN-IN", `${studentLabel} signed into the school PWA`);
+      }
+      saveState();
+      renderApp();
+    }
+
+    function openTab(tabName) {
+      document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t.dataset.tab === tabName));
+      ["calendar", "academics", "notes", "map", "whatsapp"].forEach((id) => {
+        document.getElementById("tab-" + id).classList.toggle("hidden", id !== tabName);
       });
-      ["attendance", "performance", "notes", "notices"].forEach((t) => {
-        document.getElementById("tab-" + t).classList.toggle("hidden", t !== tabName);
-      });
     }
 
-    function getGrade(marks) {
-      if (marks >= 90) return "A+";
-      if (marks >= 75) return "A";
-      if (marks >= 60) return "B";
-      if (marks >= 40) return "C";
-      return "Needs Work";
+    function addEventItem() {
+      const title = document.getElementById("evTitle").value.trim();
+      const type = document.getElementById("evType").value;
+      const date = document.getElementById("evDate").value;
+      const fee = Math.max(0, Number(document.getElementById("evFee").value || 0));
+      const desc = document.getElementById("evDesc").value.trim() || "School event";
+      if (!title || !date) return alert("Enter event title and date.");
+      state.events.unshift({ id: "e_" + Date.now(), title, type, date, fee, desc });
+      document.getElementById("evTitle").value = "";
+      document.getElementById("evFee").value = "";
+      document.getElementById("evDesc").value = "";
+      saveState();
+      renderApp();
     }
 
-    async function addStudent() {
-      const name = document.getElementById("newStudentName").value.trim();
-      const className = document.getElementById("newStudentClass").value.trim() || "General";
-      if (!name) return alert("Please enter a student name.");
-      const student = { id: "s_" + Date.now(), name, className };
-      state.students.push(student);
-      document.getElementById("newStudentName").value = "";
-      await syncCollection("students", state.students);
-      renderAll();
+    function joinEvent(eventId) {
+      const stId = document.getElementById("studentPicker").value;
+      const stName = document.getElementById("studentPicker").selectedOptions[0]?.text || "Student";
+      const ev = state.events.find((x) => x.id === eventId);
+      if (!ev) return;
+
+      if (ev.fee > 0) {
+        const ok = confirm(`Pay ₹${ev.fee} to take part in "${ev.title}" (${ev.type})?`);
+        if (!ok) return;
+        state.payments.unshift({ id: "pay_" + Date.now(), studentId: stId, amount: ev.fee, label: ev.title });
+        notifyWhatsApp("PAYMENT & PARTICIPATION", `${stName} paid ₹${ev.fee} and joined "${ev.title}" (${ev.type})`);
+      } else {
+        notifyWhatsApp("PROGRAM / EVENT JOIN", `${stName} joined "${ev.title}" (${ev.type})`);
+      }
+
+      state.joinedByStudent[stId] = state.joinedByStudent[stId] || [];
+      if (!state.joinedByStudent[stId].includes(eventId)) {
+        state.joinedByStudent[stId].push(eventId);
+      }
+      saveState();
+      renderApp();
     }
 
-    async function addAttendance() {
+    function recordAttendance() {
+      const studentId = document.getElementById("attStudent").value;
       const date = document.getElementById("attDate").value;
-      const studentId = document.getElementById("attStudentSelect").value;
       const status = document.getElementById("attStatus").value;
-      if (!date || !studentId) return;
-      state.attendance.unshift({ id: "a_" + Date.now(), date, studentId, status });
-      await syncCollection("attendance", state.attendance);
-      renderAll();
+      if (!studentId || !date) return;
+      state.attendance.unshift({ id: "a_" + Date.now(), studentId, date, status });
+      saveState();
+      renderApp();
     }
 
-    async function addPerformance() {
-      const studentId = document.getElementById("perfStudentSelect").value;
+    function recordPerformance() {
+      const studentId = document.getElementById("perfStudent").value;
       const subject = document.getElementById("perfSubject").value.trim();
       const marks = Number(document.getElementById("perfMarks").value);
-      const remark = document.getElementById("perfRemark").value.trim() || "—";
-      if (!studentId || !subject || Number.isNaN(marks)) return alert("Enter subject and valid marks.");
-      state.performance.unshift({ id: "p_" + Date.now(), studentId, subject, marks, remark });
+      if (!studentId || !subject || Number.isNaN(marks)) return alert("Enter subject and score.");
+      state.performance.unshift({ id: "p_" + Date.now(), studentId, subject, marks });
       document.getElementById("perfSubject").value = "";
       document.getElementById("perfMarks").value = "";
-      document.getElementById("perfRemark").value = "";
-      await syncCollection("performance", state.performance);
-      renderAll();
+      saveState();
+      renderApp();
     }
 
-    async function publishNote() {
+    function publishNoteItem() {
       const title = document.getElementById("noteTitle").value.trim();
-      const teacher = document.getElementById("noteTeacher").value.trim() || "Faculty";
+      const teacher = document.getElementById("noteTeacher").value.trim() || "Teacher";
       const price = Math.max(0, Number(document.getElementById("notePrice").value || 0));
-      const upi = document.getElementById("noteUpi").value.trim();
       const url = document.getElementById("noteLink").value.trim();
-      if (!title || !url) return alert("Please provide a note title and link.");
-      state.notes.unshift({ id: "n_" + Date.now(), title, teacher, price, upi, url, sales: 0 });
+      if (!title || !url) return alert("Enter notes title and link.");
+      state.notes.unshift({ id: "n_" + Date.now(), title, teacher, price, url });
       document.getElementById("noteTitle").value = "";
       document.getElementById("notePrice").value = "";
       document.getElementById("noteLink").value = "";
-      await syncCollection("notes", state.notes);
-      renderAll();
+      saveState();
+      renderApp();
     }
 
-    async function buyOrUnlockNote(noteId) {
-      const note = state.notes.find((n) => n.id === noteId);
+    function unlockNote(noteId) {
+      const stId = document.getElementById("studentPicker").value;
+      const stName = document.getElementById("studentPicker").selectedOptions[0]?.text || "Student";
+      const note = state.notes.find((x) => x.id === noteId);
       if (!note) return;
+
       if (note.price > 0) {
-        const payInfo = note.upi ? `Pay ₹${note.price} to UPI: ${note.upi}` : `Confirm payment of ₹${note.price}`;
-        const confirmed = confirm(`${payInfo}\n\nClick OK once payment is completed to unlock "${note.title}".`);
-        if (!confirmed) return;
+        const ok = confirm(`Pay ₹${note.price} to unlock "${note.title}"?`);
+        if (!ok) return;
+        state.payments.unshift({ id: "pay_" + Date.now(), studentId: stId, amount: note.price, label: note.title });
+        notifyWhatsApp("NOTES PAYMENT", `${stName} paid ₹${note.price} for notes "${note.title}"`);
       }
-      if (!state.purchasedNoteIds.includes(noteId)) {
-        state.purchasedNoteIds.push(noteId);
-        note.sales = (note.sales || 0) + 1;
+
+      state.unlockedByStudent[stId] = state.unlockedByStudent[stId] || [];
+      if (!state.unlockedByStudent[stId].includes(noteId)) {
+        state.unlockedByStudent[stId].push(noteId);
       }
-      await syncCollection("notes", state.notes);
-      renderAll();
+      saveState();
+      renderApp();
     }
 
-    async function postNotice() {
-      const title = document.getElementById("noticeTitle").value.trim();
-      const body = document.getElementById("noticeBody").value.trim();
-      if (!title || !body) return alert("Enter notice title and message.");
-      state.notices.unshift({ id: "nt_" + Date.now(), title, body });
-      document.getElementById("noticeTitle").value = "";
-      document.getElementById("noticeBody").value = "";
-      await syncCollection("notices", state.notices);
-      renderAll();
+    function applyMap() {
+      const q = document.getElementById("mapQueryInput").value.trim() || "Meerut, Uttar Pradesh, India";
+      state.mapQuery = q;
+      document.getElementById("mapIframe").src = `https://www.google.com/maps?q=${encodeURIComponent(q)}&output=embed`;
+      document.getElementById("mapsLink").href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+      saveState();
     }
 
-    function renderAll() {
-      const isAdmin = document.getElementById("roleSelect").value === "admin";
-      ["adminAttendanceBox", "adminPerformanceBox", "adminNotesBox", "adminNoticesBox"].forEach((id) => {
-        document.getElementById(id).classList.toggle("hidden", !isAdmin);
+    function saveWaPhone() {
+      state.waPhone = document.getElementById("waPhoneInput").value.trim();
+      saveState();
+      alert("WhatsApp recipient number saved.");
+    }
+
+    function openLatestWa() {
+      const latest = state.waAlerts[0];
+      if (!latest) return alert("No alerts yet.");
+      window.open(latest.waUrl, "_blank", "noopener");
+    }
+
+    function renderApp() {
+      const isTeacher = state.session.role === "teacher";
+      document.getElementById("authStatus").textContent = state.session.signedIn
+        ? `Signed in: ${state.session.label} (${state.session.role.toUpperCase()})`
+        : "Signed out — Guest";
+
+      ["teacherEventPanel", "teacherAcademicPanel", "teacherNotesPanel"].forEach((id) => {
+        document.getElementById(id).classList.toggle("hidden", !isTeacher);
       });
 
-      const activeSelect = document.getElementById("activeStudentSelect");
-      const currentActive = activeSelect.value || state.students[0]?.id;
-      activeSelect.innerHTML = state.students
-        .map((s) => `<option value="${s.id}">${s.name} (${s.className})</option>`)
-        .join("");
-      if (currentActive) activeSelect.value = currentActive;
+      const picker = document.getElementById("studentPicker");
+      const currentSt = picker.value || state.students[0]?.id;
+      picker.innerHTML = state.students.map((s) => `<option value="${s.id}">${s.name}</option>`).join("");
+      if (currentSt) picker.value = currentSt;
+      const activeSt = picker.value;
 
-      const studentOptions = state.students
-        .map((s) => `<option value="${s.id}">${s.name}</option>`)
-        .join("");
-      document.getElementById("attStudentSelect").innerHTML = studentOptions;
-      document.getElementById("perfStudentSelect").innerHTML = studentOptions;
+      const opts = state.students.map((s) => `<option value="${s.id}">${s.name}</option>`).join("");
+      document.getElementById("attStudent").innerHTML = opts;
+      document.getElementById("perfStudent").innerHTML = opts;
 
-      const selectedId = activeSelect.value;
-      const studentMap = Object.fromEntries(state.students.map((s) => [s.id, s]));
+      const stMap = Object.fromEntries(state.students.map((s) => [s.id, s.name]));
 
-      // Stats
-      const sAtt = state.attendance.filter((a) => a.studentId === selectedId);
-      const presentCount = sAtt.filter((a) => a.status === "Present").length;
-      const attPct = sAtt.length ? Math.round((presentCount / sAtt.length) * 100) : 0;
-      document.getElementById("statAttendance").textContent = `${attPct}%`;
+      const sAtt = state.attendance.filter((a) => a.studentId === activeSt);
+      const attPct = sAtt.length ? Math.round((sAtt.filter((a) => a.status === "Present").length / sAtt.length) * 100) : 0;
+      document.getElementById("kpiAtt").textContent = `${attPct}%`;
 
-      const sPerf = state.performance.filter((p) => p.studentId === selectedId);
-      const avgScore = sPerf.length
-        ? Math.round(sPerf.reduce((acc, cur) => acc + Number(cur.marks || 0), 0) / sPerf.length)
-        : 0;
-      document.getElementById("statScore").textContent = `${avgScore}%`;
+      const sPerf = state.performance.filter((p) => p.studentId === activeSt);
+      const perfAvg = sPerf.length ? Math.round(sPerf.reduce((sum, x) => sum + Number(x.marks || 0), 0) / sPerf.length) : 0;
+      document.getElementById("kpiPerf").textContent = `${perfAvg}%`;
 
-      document.getElementById("statNotesBought").textContent = state.purchasedNoteIds.length;
-      const totalRevenue = state.notes.reduce((sum, n) => sum + Number(n.price || 0) * Number(n.sales || 0), 0);
-      document.getElementById("statRevenue").textContent = `₹${totalRevenue}`;
+      const joined = state.joinedByStudent[activeSt] || [];
+      document.getElementById("kpiJoined").textContent = joined.length;
 
-      // Attendance Table
-      document.getElementById("attendanceTableBody").innerHTML = state.attendance
-        .map((a) => {
-          const st = studentMap[a.studentId] || { name: "Unknown", className: "-" };
-          const badge = a.status === "Present" ? "badge-ok" : "badge-warn";
-          return `<tr><td>${a.date}</td><td>${st.name}</td><td>${st.className}</td><td><span class="${badge}">${a.status}</span></td></tr>`;
-        })
-        .join("");
+      const paidSum = state.payments.reduce((sum, p) => sum + Number(p.amount || 0), 0);
+      document.getElementById("kpiPaid").textContent = `₹${paidSum}`;
 
-      // Performance Table
-      document.getElementById("performanceTableBody").innerHTML = state.performance
-        .map((p) => {
-          const st = studentMap[p.studentId] || { name: "Unknown" };
-          return `<tr><td>${st.name}</td><td>${p.subject}</td><td><strong>${p.marks}/100</strong></td><td><span class="badge-paid">${getGrade(p.marks)}</span></td><td>${p.remark}</td></tr>`;
-        })
-        .join("");
-
-      // Notes Marketplace
-      document.getElementById("notesGrid").innerHTML = state.notes
-        .map((n) => {
-          const unlocked = n.price === 0 || state.purchasedNoteIds.includes(n.id);
+      document.getElementById("eventsList").innerHTML = state.events
+        .map((ev) => {
+          const isJoined = joined.includes(ev.id);
           return `
-            <div class="note-card">
-              <div class="note-meta">
-                <span>By <strong>${n.teacher}</strong></span>
-                <span class="price">${n.price === 0 ? "FREE" : "₹" + n.price}</span>
+            <div class="box">
+              <div class="box-top">
+                <span class="pill">${ev.type} • ${ev.date}</span>
+                <span class="price">${ev.fee > 0 ? "₹" + ev.fee : "FREE / HOLIDAY"}</span>
               </div>
-              <h3>${n.title}</h3>
-              <div class="muted">Unlocked/Sold: ${n.sales || 0}</div>
+              <h3>${ev.title}</h3>
+              <p class="muted">${ev.desc}</p>
               <div>
                 ${
-                  unlocked
-                    ? `<a href="${n.url}" target="_blank" rel="noopener"><button class="btn-success">Open Study Notes</button></a>`
-                    : `<button class="btn-primary" onclick="buyOrUnlockNote('${n.id}')">Buy & Unlock (₹${n.price})</button>`
+                  ev.type === "Holiday"
+                    ? `<span class="pill">Holiday</span>`
+                    : isJoined
+                    ? `<button class="btn-ok">Joined ✓</button>`
+                    : `<button class="btn-gold" onclick="joinEvent('${ev.id}')">${ev.fee > 0 ? "Join & Pay ₹" + ev.fee : "Take Part"}</button>`
                 }
               </div>
             </div>
@@ -527,17 +575,56 @@
         })
         .join("");
 
-      // Notices
-      document.getElementById("noticesList").innerHTML = state.notices
-        .map((nt) => `<div class="note-card"><h3>${nt.title}</h3><p class="muted">${nt.body}</p></div>`)
+      document.getElementById("attTable").innerHTML = state.attendance
+        .map((a) => `<tr><td>${a.date}</td><td>${stMap[a.studentId] || "Student"}</td><td>${a.status}</td></tr>`)
         .join("");
+
+      document.getElementById("perfTable").innerHTML = state.performance
+        .map((p) => `<tr><td>${stMap[p.studentId] || "Student"}</td><td>${p.subject}</td><td><strong>${p.marks}/100</strong></td></tr>`)
+        .join("");
+
+      const unlocked = state.unlockedByStudent[activeSt] || [];
+      document.getElementById("notesList").innerHTML = state.notes
+        .map((n) => {
+          const open = n.price === 0 || unlocked.includes(n.id);
+          return `
+            <div class="box">
+              <div class="box-top">
+                <span class="muted">By ${n.teacher}</span>
+                <span class="price">${n.price > 0 ? "₹" + n.price : "FREE"}</span>
+              </div>
+              <h3>${n.title}</h3>
+              <div>
+                ${
+                  open
+                    ? `<a href="${n.url}" target="_blank" rel="noopener"><button class="btn-ok">Open Notes</button></a>`
+                    : `<button class="btn-gold" onclick="unlockNote('${n.id}')">Pay ₹${n.price} & Unlock</button>`
+                }
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      document.getElementById("waLogList").innerHTML = state.waAlerts.length
+        ? state.waAlerts
+            .map(
+              (w) => `
+              <div class="box">
+                <div class="muted">${w.time}</div>
+                <div>${w.text}</div>
+                <div><a href="${w.waUrl}" target="_blank" rel="noopener"><button class="btn-ok">Send on WhatsApp</button></a></div>
+              </div>
+            `
+            )
+            .join("")
+        : `<p class="muted">No WhatsApp messages logged yet. Sign in, join a program/trip, or pay a fee to generate one.</p>`;
     }
 
-    // PWA Service Worker & Install Prompt
     let deferredPrompt = null;
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch((err) => console.error("SW registration failed:", err));
+        navigator.serviceWorker.register("./sw.js").catch((err) => console.error("SW registration error:", err));
       });
     }
     window.addEventListener("beforeinstallprompt", (e) => {
@@ -553,7 +640,8 @@
       document.getElementById("installBtn").classList.add("hidden");
     }
 
-    renderAll();
+    applyMap();
+    renderApp();
   </script>
 </body>
 </html>
